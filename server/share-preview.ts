@@ -10,7 +10,8 @@ const __dirname = path.dirname(__filename);
 
 const OG_IMAGE_WIDTH = 1200;
 const OG_IMAGE_HEIGHT = 630;
-const DEFAULT_PUBLIC_ORIGIN = 'http://localhost:4000';
+const CONDUCTOR_PORT = process.env.CONDUCTOR_PORT ? Number(process.env.CONDUCTOR_PORT) : null;
+const DEFAULT_PUBLIC_ORIGIN = `http://localhost:${CONDUCTOR_PORT ? CONDUCTOR_PORT + 1 : 4000}`;
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 
 const CARD_BACKGROUND = '#f0eee7';

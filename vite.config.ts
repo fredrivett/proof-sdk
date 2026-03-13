@@ -1,6 +1,11 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 
+const FRONTEND_PORT = Number(process.env.CONDUCTOR_PORT) || 3000;
+const BACKEND_PORT = process.env.CONDUCTOR_PORT ? FRONTEND_PORT + 1 : 4000;
+const backendHttp = `http://localhost:${BACKEND_PORT}`;
+const backendWs = `ws://localhost:${BACKEND_PORT}`;
+
 export default defineConfig({
   root: 'src',
   publicDir: resolve(__dirname, 'public'),
@@ -28,53 +33,53 @@ export default defineConfig({
     },
   },
   server: {
-    port: 3000,
+    port: FRONTEND_PORT,
     strictPort: true,  // Fail if port in use instead of auto-incrementing
     open: false,
     host: 'localhost',
     proxy: {
       '/assets': {
-        target: 'http://localhost:4000',
+        target: backendHttp,
         changeOrigin: true,
       },
       '/api': {
-        target: 'http://localhost:4000',
+        target: backendHttp,
         changeOrigin: true,
       },
       '/d': {
-        target: 'http://localhost:4000',
+        target: backendHttp,
         changeOrigin: true,
       },
       '/new': {
-        target: 'http://localhost:4000',
+        target: backendHttp,
         changeOrigin: true,
       },
       '/get-started': {
-        target: 'http://localhost:4000',
+        target: backendHttp,
         changeOrigin: true,
       },
       '/agent-docs': {
-        target: 'http://localhost:4000',
+        target: backendHttp,
         changeOrigin: true,
       },
       '/open': {
-        target: 'http://localhost:4000',
+        target: backendHttp,
         changeOrigin: true,
       },
       '/logout': {
-        target: 'http://localhost:4000',
+        target: backendHttp,
         changeOrigin: true,
       },
       '/proof.SKILL.md': {
-        target: 'http://localhost:4000',
+        target: backendHttp,
         changeOrigin: true,
       },
       '/snapshots': {
-        target: 'http://localhost:4000',
+        target: backendHttp,
         changeOrigin: true,
       },
       '/ws': {
-        target: 'ws://localhost:4000',
+        target: backendWs,
         ws: true,
       },
     },

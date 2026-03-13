@@ -19,12 +19,14 @@ import { getBuildInfo } from './build-info.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const PORT = Number.parseInt(process.env.PORT || '4000', 10);
+const CONDUCTOR_PORT = process.env.CONDUCTOR_PORT ? Number(process.env.CONDUCTOR_PORT) : null;
+const PORT = Number.parseInt(process.env.PORT || String(CONDUCTOR_PORT ? CONDUCTOR_PORT + 1 : 4000), 10);
+const FRONTEND_PORT = CONDUCTOR_PORT ?? 3000;
 const DEFAULT_ALLOWED_CORS_ORIGINS = [
-  'http://localhost:3000',
-  'http://127.0.0.1:3000',
-  'http://localhost:4000',
-  'http://127.0.0.1:4000',
+  `http://localhost:${FRONTEND_PORT}`,
+  `http://127.0.0.1:${FRONTEND_PORT}`,
+  `http://localhost:${PORT}`,
+  `http://127.0.0.1:${PORT}`,
   'null',
 ];
 
